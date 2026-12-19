@@ -316,7 +316,7 @@ export const ToolPartContent: React.FC<ToolPartProps & { header?: ToolRowHeader;
                                 ) : (
                                     <Text
                                         variant={animateTailText ? 'generate-effect' : 'static'}
-                                        className={cn('min-w-0 truncate', TOOL_ROW_DESCRIPTION_CLASS)}
+                                        className={cn('min-w-0 truncate', TOOL_ROW_DESCRIPTION_CLASS, isShellTool(normalizedPartTool) && !guestSubtitle && 'oc-shell-command')}
                                         style={{ color: 'var(--tools-title)' }}
                                         title={description}
                                     >

@@ -3,6 +3,14 @@
 @import "./styles/design-system.css";
 @import "./styles/typography.css";
 @import "./styles/mobile.css";
+
+@font-face {
+  font-family: "Maple Mono Normal NL NF CN";
+  src: url("/fonts/MapleMonoNormalNL-CN-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 /* KaTeX styles are loaded eagerly through `styles/katex-css` (a JS import) at
    every app entry point. Keeping them eager avoids a late stylesheet injection
    on the first markdown render, whose style recalc briefly lost the layered

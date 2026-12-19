@@ -43,6 +43,7 @@ export const StatusRow: React.FC<StatusRowProps> = ({
 
   return (
     <div
+      className="oc-status-row"
       style={STATUS_ROW_CONTAINER_STYLE}
     >
       <div className="oc-surface-floating inline-flex w-max max-w-full items-center gap-2 h-7 whitespace-nowrap rounded-full [corner-shape:round] ps-1.5 pe-2">

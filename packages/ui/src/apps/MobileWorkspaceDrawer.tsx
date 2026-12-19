@@ -248,7 +248,7 @@ export const MobileWorkspaceDrawer: React.FC<{
   const body = (
     <>
       <div className={MOBILE_HEADER_CLASS}>
-        <div className="flex h-9 min-w-0 flex-1 items-center">
+        <div className="flex h-11 min-w-0 flex-1 items-center">
           {soleTab ? (
             <h2 className="flex min-w-0 items-center gap-2 px-1 typography-ui-label font-medium text-foreground">
               <span className="flex shrink-0 text-muted-foreground">{soleTab.icon}</span>

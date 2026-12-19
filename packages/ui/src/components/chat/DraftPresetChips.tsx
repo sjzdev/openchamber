@@ -198,6 +198,7 @@ const AddStarterPicker: React.FC<{
                             className={CHIP_CLASS}
                         >
                             <Icon name="add" className="size-4 shrink-0" />
+                            <span className="oc-draft-starter-add-label hidden">{t('chat.draftStarters.add')}</span>
                         </button>
                     </DialogTrigger>
                 </TooltipTrigger>
@@ -304,7 +305,7 @@ const DraftPresetChipsContent: React.FC<DraftPresetChipsProps> = ({ onSubmit, cl
         >
             <div className="w-full min-w-0">
                 <div className={cn('mx-auto', className)}>
-                <div ref={chipsRef} className={cn('relative flex w-full items-center justify-center gap-1.5', isMobile ? 'flex-wrap' : 'flex-nowrap')}>
+                <div ref={chipsRef} className={cn('oc-draft-chip-row relative flex w-full items-center justify-center gap-1.5', isMobile ? 'flex-wrap' : 'flex-nowrap')}>
                 {global.length > 0 ? (
                     <StarterGroup
                         items={global}

@@ -41,7 +41,7 @@ export function shellCommandSpan() {
     return {
         node,
         sync(value: string, className: string, color: string, title: string, animate = false) {
-            syncClass(node, animate ? cn('oc-text-generate inline-block align-baseline', className) : className);
+            syncClass(node, cn('oc-shell-command', animate ? cn('oc-text-generate inline-block align-baseline', className) : className));
             syncAttribute(node, 'title', title);
             syncColor(node, color);
             if (value === lastValue) return;

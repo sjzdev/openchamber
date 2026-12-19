@@ -1108,9 +1108,156 @@
 .oc-compact-search .cm-panels .cm-search button[name="next"] { order: 11; }
 .oc-compact-search .cm-panels .cm-search button[name="close"] { order: 12; position: static; }
 
+/* Mobile typography: every role on the phone uses the embedded Maple Mono
+   face, including interface labels, prose, code, terminal output, commands
+   and the composer. Root and body font variables are written inline by
+   useAppFontEffects, so these tokens need !important; the selectors stay on
+   the mobile pointer root so desktop, VS Code and Mini Chat keep the user's
+   chosen fonts. */
+:root.mobile-pointer:not(.desktop-runtime) {
+  --font-sans: "Maple Mono Normal NL NF CN", ui-monospace, "SFMono-Regular", Menlo, monospace !important;
+  --font-heading: "Maple Mono Normal NL NF CN", ui-monospace, "SFMono-Regular", Menlo, monospace !important;
+  --font-family-sans: "Maple Mono Normal NL NF CN", ui-monospace, "SFMono-Regular", Menlo, monospace !important;
+  --theme-font-ui: "Maple Mono Normal NL NF CN", ui-monospace, "SFMono-Regular", Menlo, monospace !important;
+  --font-mono: "Maple Mono Normal NL NF CN", ui-monospace, "SFMono-Regular", Menlo, monospace !important;
+  --font-family-mono: "Maple Mono Normal NL NF CN", ui-monospace, "SFMono-Regular", Menlo, monospace !important;
+  --theme-font-code: "Maple Mono Normal NL NF CN", ui-monospace, "SFMono-Regular", Menlo, monospace !important;
+}
+
+:root.mobile-pointer:not(.desktop-runtime) body {
+  font-family: var(--font-sans) !important;
+}
+
+/* Phone home: starter suggestions read as an aligned two-column tile grid
+   instead of centred inline chips of uneven width. Each tile is a 44px touch
+   target with the same surface, border and type weight; the add action closes
+   the grid as one full-width dashed row so an even count of starters never
+   leaves an orphan hole. */
+:root.mobile-pointer:not(.desktop-runtime) .oc-draft-center {
+  padding-inline: 1rem;
+}
+
+:root.mobile-pointer:not(.desktop-runtime) .oc-draft-starters {
+  max-width: 100% !important;
+  margin-top: 1.75rem;
+}
+
+:root.mobile-pointer:not(.desktop-runtime) .oc-draft-chip-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+:root.mobile-pointer:not(.desktop-runtime) .oc-draft-chip-row > [data-starter-chip],
+:root.mobile-pointer:not(.desktop-runtime) .oc-draft-chip-row > [data-starter-add] {
+  min-width: 0;
+  width: 100%;
+  height: auto;
+  border: 0;
+  background: transparent;
+}
+
+:root.mobile-pointer:not(.desktop-runtime) .oc-draft-chip-row > [data-starter-chip] > button:not(.absolute) {
+  width: 100%;
+  height: 2.75rem;
+  min-width: 0;
+  justify-content: flex-start;
+  gap: 0.375rem;
+  padding-inline: 0.5rem;
+  border: 1px solid var(--interactive-border);
+  border-radius: 0.875rem;
+  background-color: var(--surface-elevated);
+  color: var(--surface-foreground, var(--foreground));
+  font-family: var(--font-sans) !important;
+  font-size: 0.8125rem !important;
+  font-weight: 500;
+  line-height: 1.2;
+  box-shadow: 0 1px 1px color-mix(in srgb, var(--foreground) 4%, transparent);
+  transition: background-color 120ms ease-out, border-color 120ms ease-out, transform 120ms ease-out;
+}
+
+:root.mobile-pointer:not(.desktop-runtime) .oc-draft-chip-row > [data-starter-chip] > button:not(.absolute) > svg {
+  color: var(--muted-foreground);
+}
+
+:root.mobile-pointer:not(.desktop-runtime) .oc-draft-chip-row > [data-starter-chip] > button:not(.absolute) > span,
+:root.mobile-pointer:not(.desktop-runtime) .oc-draft-chip-row > [data-starter-add] > button > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:root.mobile-pointer:not(.desktop-runtime) .oc-draft-chip-row > [data-starter-chip] > button:not(.absolute):active,
+:root.mobile-pointer:not(.desktop-runtime) .oc-draft-chip-row > [data-starter-add] > button:active {
+  background-color: var(--interactive-active);
+  transform: scale(0.985);
+}
+
+:root.mobile-pointer:not(.desktop-runtime) .oc-draft-chip-row > [data-starter-add] {
+  grid-column: 1 / -1;
+}
+
+:root.mobile-pointer:not(.desktop-runtime) .oc-draft-chip-row > [data-starter-add] > button {
+  width: 100%;
+  height: 2.75rem;
+  min-width: 0;
+  justify-content: center;
+  gap: 0.375rem;
+  padding-inline: 0.75rem;
+  border: 1px dashed var(--interactive-border);
+  border-radius: 0.875rem;
+  background-color: transparent;
+  color: var(--muted-foreground);
+  font-family: var(--font-sans) !important;
+  font-size: 0.8125rem !important;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+:root.mobile-pointer:not(.desktop-runtime) .oc-draft-chip-row .oc-draft-starter-add-label {
+  display: inline !important;
+}
+
+/* While dragging, the trash target closes the grid on the same row rhythm. */
+:root.mobile-pointer:not(.desktop-runtime) .oc-draft-chip-row > button {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 2.75rem;
+  border-radius: 0.875rem;
+}
+
+/* A solid header needs a quiet seam once transcript rows scroll under it. */
+:root.mobile-pointer:not(.desktop-runtime) .oc-mobile-header {
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--foreground) 7%, transparent);
+}
+
 /* The commit bar ends the screen: on iOS its text would sit in the rounded
    corners. Android's surface already pads the inset, and the keyboard takes the
    room over. */
 :root.oc-capacitor-app:not(.oc-platform-android) .oc-mobile-commit-bar {
   padding-bottom: calc(0.75rem + max(0px, calc(var(--oc-app-bottom-safe, 0px) - var(--oc-kb-layout, 0px))));
+}
+
+/* Shell previews keep the embedded code face and slightly tighter tracking
+   so long commands scan cleanly inside compact transcript rows. */
+:root.mobile-pointer:not(.desktop-runtime) .oc-shell-command {
+  font-family: var(--font-mono) !important;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* A long running-status line truncates with an ellipsis at the pill's edge
+   instead of being clipped mid-glyph beside the background-work control. */
+:root.mobile-pointer:not(.desktop-runtime) .oc-status-row [role="status"] {
+  min-width: 0;
+}
+
+:root.mobile-pointer:not(.desktop-runtime) .oc-status-row [role="status"] > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
